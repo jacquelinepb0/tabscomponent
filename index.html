@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabs</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      padding: 40px;
+    }
+
+    .tabs {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* BOTÕES */
+    .tab-buttons {
+      display: flex;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .tab-button {
+      flex: 1;
+      padding: 15px;
+      cursor: pointer;
+      background: #ecf0f1;
+      border: none;
+      outline: none;
+      transition: 0.2s;
+      font-weight: bold;
+    }
+
+    .tab-button:hover {
+      background: #dcdde1;
+    }
+
+    .tab-button.active {
+      background: #2f3640;
+      color: white;
+    }
+
+    /* CONTEÚDO */
+    .tab-content {
+      display: none;
+      padding: 20px;
+      animation: fade 0.2s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="tabs">
+
+    <!-- BOTÕES -->
+    <div class="tab-buttons">
+      <button class="tab-button active" id="perfil-button" data-tab="perfil">Perfil</button>
+      <button class="tab-button" id="pedidos-button" data-tab="pedidos">Pedidos</button>
+      <button class="tab-button" id="configs-button" data-tab="configs">Configurações</button>
+    </div>
+
+    <!-- CONTEÚDOS -->
+    <div class="tab-content active" id="perfil">
+      <h2>Perfil</h2>
+      <p>Informações do usuário...</p>
+    </div>
+
+    <div class="tab-content" id="pedidos">
+      <h2>Pedidos</h2>
+      <p>Lista de pedidos...</p>
+    </div>
+
+    <div class="tab-content" id="configs">
+      <h2>Configurações</h2>
+      <p>Ajustes da conta...</p>
+    </div>
+
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
